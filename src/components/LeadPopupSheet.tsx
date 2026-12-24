@@ -16,7 +16,7 @@ export function LeadPopupSheet({ visible, title, theme, busy, onClose, children,
     <View style={styles.backdrop}>
       <Pressable accessibilityLabel={`Close ${title}`} style={StyleSheet.absoluteFill} disabled={busy} onPress={close} />
       {/* AppHeader and DashboardScreen both reserve a 64-point company header. */}
-      <View style={{ height: insets.top + 64 + 8 }} pointerEvents="none" />
+      <View style={{ height: insets.top + 64 + 8, pointerEvents: 'none' }} />
       <KeyboardViewport style={{ paddingLeft: Math.max(12, insets.left), paddingRight: Math.max(12, insets.right), paddingBottom: 12 }}>
         <View accessibilityViewIsModal style={[styles.sheet, { backgroundColor: theme.background, borderColor: theme.surfaceBorder }]}>
           <View style={[styles.header, { borderBottomColor: theme.divider }]}>

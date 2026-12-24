@@ -18,14 +18,14 @@ type LeadMode = 'In Bound' | 'Out Bound';
 
 const sources = ['99 Acres', 'Magic Bricks', 'Housing', 'IVR', 'Website', 'WalkIn', 'Abhitosh Meta', 'Facebook', 'Google', 'Client Reference', 'Channel Partner', 'ACE CITY', 'Personal Reference', 'Happy Trails'];
 const enquiryTypes = ['Cold', 'Warm', 'Hot'] as const;
-const titles = ['Mr.', 'Mrs.', 'Ms.', 'Dr.'] as const;
+const titles = ['None', 'Mr.', 'Mrs.', 'Ms.', 'Dr.'] as const;
 
 export function LeadFormScreen({ isDark, onNavigate, theme }: Props) {
   const { size } = useFontSettings();
   const [mode, setMode] = useState<LeadMode>('In Bound');
   const [source, setSource] = useState('');
   const [enquiryType, setEnquiryType] = useState('');
-  const [title, setTitle] = useState('Mr.');
+  const [title, setTitle] = useState('None');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -42,7 +42,7 @@ export function LeadFormScreen({ isDark, onNavigate, theme }: Props) {
 
   useNestedBack(sourceOpen, 'Form', 'source-picker', () => setSourceOpen(false));
 
-  function reset() { setShowValidation(false); setMode('In Bound'); setSource(''); setEnquiryType(''); setTitle('Mr.'); setName(''); setPhone(''); setEmail(''); setRemarks(''); setError(''); }
+  function reset() { setShowValidation(false); setMode('In Bound'); setSource(''); setEnquiryType(''); setTitle('None'); setName(''); setPhone(''); setEmail(''); setRemarks(''); setError(''); }
   function validate() {
     setShowValidation(true);
     const missing: string[] = [];
@@ -57,7 +57,7 @@ export function LeadFormScreen({ isDark, onNavigate, theme }: Props) {
     const validation = validate(); setError(validation); setSuccess(''); if (validation) return;
     setSubmitting(true);
     try {
-      await apiFetch('/leads', { method: 'POST', body: JSON.stringify({ name: `${title} ${name.trim()}`.trim(), phone: phone.replace(/[^\d+]/g, ''), email: email.trim(), source, enquiry_type: enquiryType, remarks: remarks.trim(), bound_type: mode, status: 'New' }) });
+      await apiFetch('/leads', { method: 'POST', body: JSON.stringify({ name: [title === 'None' ? '' : title, name.trim()].filter(Boolean).join(' '), phone: phone.replace(/[^\d+]/g, ''), email: email.trim(), source, enquiry_type: enquiryType, remarks: remarks.trim(), bound_type: mode, status: 'New' }) });
       reset(); setSuccess('Lead saved successfully.');
     } catch (saveError) { setError(saveError instanceof Error ? saveError.message : 'Lead could not be saved.'); }
     finally { setSubmitting(false); }

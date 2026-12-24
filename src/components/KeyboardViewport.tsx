@@ -31,7 +31,10 @@ export function KeyboardViewport({ children, style, ...props }: ViewProps) {
 
   return <View ref={viewport} collapsable={false} style={styles.viewport}
     onLayout={() => {
-      keyboardTop.current = Keyboard.metrics()?.screenY ?? null;
+      if (Platform.OS === 'web') return;
+      if (typeof Keyboard.metrics === 'function') {
+        keyboardTop.current = Keyboard.metrics()?.screenY ?? null;
+      }
       measure();
     }}>
     <View style={[styles.viewport, { marginBottom: overlap }]}>
