@@ -38,6 +38,14 @@
     "plugins": [
       "expo-secure-store",
       [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow TrackLead CRM to photograph documents for preview.",
+          "photosPermission": "Allow TrackLead CRM to select document photos for preview.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-location",
         {
           "locationWhenInUsePermission": "Allow TrackLead CRM to use your location for attendance punch in and punch out."

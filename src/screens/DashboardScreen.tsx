@@ -542,6 +542,7 @@ export function DashboardScreen({ onProfileUpdated, activeTab, isDark, onLogout,
                       onSelect={setSelectedSearchLead}
                       query={searchQuery}
                       results={searchResults}
+                      showAssignment={isPrivilegedMobileUser}
                       theme={theme}
                       total={searchTotal}
                     />

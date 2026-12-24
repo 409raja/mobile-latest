@@ -42,6 +42,7 @@ export type LeadSearchItem = {
   area_unit?: string;
   cost?: string;
   created_at?: string;
+  created_by_name?: string | null;
   received_at?: string | null;
   updated_at?: string;
 };

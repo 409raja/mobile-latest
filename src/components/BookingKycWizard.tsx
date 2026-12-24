@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Image, Platform, Pressable, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import * as ImagePicker from 'expo-image-picker';
 import { Text, TextInput } from '../font/AppTypography';
 import { Button, Card, Select } from './NativePage';
 import { LeadPopupSheet } from './LeadPopupSheet';
@@ -12,9 +14,9 @@ import { KycFilePreview } from './KycFilePreview';
 import { cleanApplicantInput } from '../services/booking-kyc';
 import { ThemeColors } from '../theme/colors';
 type Props = { leadId?: string; submissionId?: string; inventoryUnitId?: string; paymentOnly?: boolean; theme: ThemeColors; onClose: () => void; onChanged?: () => void };
-const appFields = [['name','Customer Name *'],['mobile','Mobile No. * (+91)'],['email','Email *'],['alternate_mobile','Alternate Mobile (+91)'],['aadhaar','Aadhaar Number *'],['pan','PAN Number *'],['dob','Date of Birth * (YYYY-MM-DD)'],['nationality','Nationality'],['address','Address *'],['remarks','Applicant Remarks']];
-const projectFields = [['booking_date','Booking Date * (YYYY-MM-DD)'],['tower','Tower / Block'],['floor','Floor *'],['unit_type','Unit Type *'],['unit_no','Unit Number *'],['carpet_area','Carpet Area *'],['super_area','Super Area *'],['area_unit','Area Unit *'],['facing','Facing / Side *'],['parking','Parking *'],['address','Project Address *'],['bsp_amount','BSP Amount *'],['other_charges','Other Charges *'],['discount_percent','Discount (%)'],['final_deal_amount','Final Deal Amount *'],['amenities','Amenities']];
-const paymentFields = [['amount','Amount *'],['receiver','Amount Receiver Name *'],['remarks','Remarks']];
+const appFields = [['name','Customer Name *'],['mobile','Mobile No. * (+91)'],['email','Email'],['alternate_mobile','Alternate Mobile (+91)'],['aadhaar','Aadhaar Number'],['pan','PAN Number'],['dob','Date of Birth'],['nationality','Nationality'],['address','Address'],['remarks','Applicant Remarks']];
+const projectFields = [['booking_date','Booking Date'],['tower','Tower / Block'],['floor','Floor'],['unit_type','Unit Type'],['unit_no','Unit Number'],['carpet_area','Carpet Area'],['super_area','Super Area'],['area_unit','Area Unit'],['facing','Facing / Side'],['parking','Parking'],['address','Project Address'],['bsp_amount','BSP Amount'],['incentive_amount','Incentive amount (₹)'],['other_charges','Other Charges'],['discount_percent','Discount (%)'],['final_deal_amount','Final Deal Amount'],['amenities','Amenities']];
+const paymentFields = [['amount','Amount'],['receiver','Amount Receiver Name'],['remarks','Remarks']];
 export function BookingKycWizard({ leadId, submissionId, inventoryUnitId, paymentOnly = false, theme, onClose, onChanged }: Props) {
   const [sub, setSub] = useState<KycSubmission | null>(null), [data, setRawData] = useState<KycData | null>(null);
   const [projects, setProjects] = useState<{ id: string; name: string; property_type: string; address: string }[]>([]);
@@ -23,6 +25,9 @@ export function BookingKycWizard({ leadId, submissionId, inventoryUnitId, paymen
   const [note, setNote] = useState(''), [applyMaster, setApplyMaster] = useState(false), [decision, setDecision] = useState('');
   const [preview, setPreview] = useState<{ path: string; name: string; mime: string } | null>(null);
   const [confirmRefill, setConfirmRefill] = useState(false);
+  const [aadhaarMode, setAadhaarMode] = useState<Record<string, 'single' | 'sides'>>({});
+  const [aadhaarPhotos, setAadhaarPhotos] = useState<Record<string, { front?: string; back?: string }>>({});
+  const [aadhaarSide, setAadhaarSide] = useState<Record<string, 'front' | 'back'>>({});
   const setData = (value: KycData | null) => setRawData(value ? withKycPricing(value) : null);
   const task = useRef(false);
   const editable = Boolean(sub?.can_edit) && !busy && !loading;
@@ -72,16 +77,77 @@ export function BookingKycWizard({ leadId, submissionId, inventoryUnitId, paymen
     const value = await uploadBookingKycFile<KycSubmission>(saved.id, { revision: String(saved.revision), applicant_id: applicant, kind, document_key: document });
     if (value) { accept(value); setMessage('Document saved securely.'); }
   });
+  const capture = async (applicant: string, kind: 'PHOTO' | 'PAN') => {
+    if (task.current) return;
+    task.current = true; setBusy(true); setError(''); setMessage('');
+    try {
+      if (Platform.OS !== 'web') {
+        const permission = await ImagePicker.requestCameraPermissionsAsync();
+        if (!permission.granted) throw new Error('Camera permission is required to take a photo.');
+      }
+      const result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
+      if (result.canceled || !result.assets[0]) return;
+      const saved = await persist();
+      const value = await uploadBookingKycFile<KycSubmission>(saved.id, { revision: String(saved.revision), applicant_id: applicant, kind, document_key: '' }, result.assets[0]);
+      if (value) { accept(value); setMessage('Document saved securely.'); }
+    } catch (e) { setError(e instanceof Error ? e.message : 'Unable to capture or upload the document.'); }
+    finally { task.current = false; setBusy(false); }
+  };
   const projectChange = (key: string, value: string) => data && setData({ ...data, project: { ...data.project, [key]: value } });
   const dueChange = (index: number, key: string, value: string) => data && setData({ ...data, dues: data.dues.map((d, i) => i === index ? { ...d, [key]: value } : d) });
   const paymentChange = (index: number, key: string, value: string) => data && setData({ ...data, payments: data.payments.map((p, i) => i === index ? { ...p, [key]: value } : p) });
   const applicantChange = (index: number, key: string, value: string) => data && setData({ ...data, applicants: data.applicants.map((a, i) => i === index ? { ...a, [key]: cleanApplicantInput(key, value) } : a) });
-  const numeric = (key: string) => ['carpet_area','super_area','bsp_amount','other_charges','discount_percent','final_deal_amount','amount'].includes(key);
-  const fileSlot = (applicantId: string, kind: string, label: string, document = '') => {
+  const numeric = (key: string) => ['carpet_area','super_area','bsp_amount','incentive_amount','other_charges','discount_percent','final_deal_amount','amount'].includes(key);
+  const chooseAadhaarPhoto = (applicantId: string, side: 'front' | 'back', source: 'camera' | 'gallery') => run(async () => {
+      if (source === 'camera' && Platform.OS !== 'web') {
+        const permission = await ImagePicker.requestCameraPermissionsAsync();
+        if (!permission.granted) throw new Error('Camera permission is required to take a photo.');
+      }
+      const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 0.8 };
+      const result = await (source === 'camera' ? ImagePicker.launchCameraAsync(options) : ImagePicker.launchImageLibraryAsync(options));
+      if (result.canceled || !result.assets[0]) return;
+      const image = result.assets[0];
+      if (image.fileSize && image.fileSize > 10 * 1024 * 1024) throw new Error('Choose an image no larger than 10 MB.');
+      const saved = await persist();
+      const value = await uploadBookingKycFile<KycSubmission>(saved.id, { revision: String(saved.revision), applicant_id: applicantId, kind: 'AADHAAR', document_key: side }, image);
+      if (value) { accept(value); setAadhaarPhotos(current => ({ ...current, [applicantId]: { ...current[applicantId], [side]: image.uri } })); setMessage('Aadhaar photo saved securely.'); }
+  });
+  const fileSlot = (applicantId: string, kind: string, label: string, document = '', captureKind?: 'PHOTO' | 'PAN') => {
     const file = sub?.files.find(f => f.applicant_id === applicantId && f.kind === kind && f.document_key === document);
+    const legacyAadhaarImage = kind === 'AADHAAR' && !document && file && file.mime !== 'application/pdf';
     return <View key={kind + document} style={{ gap: 6, paddingVertical: 6 }}>
-      <Text style={{ color: theme.text }} fontCategory="label">{label}{file ? ' ✓' : ' — Not uploaded'}</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{editable && <Button label={file ? 'Replace' : 'Upload'} theme={theme} onPress={() => void upload(applicantId, kind, document)} />}{file && <Button label="Preview" disabled={busy || loading} theme={theme} onPress={() => setPreview({ path: `/booking-kyc/submissions/${sub!.id}/files/${file.id}`, name: file.name, mime: file.mime })} />}</View>
+      <Text style={{ color: legacyAadhaarImage ? theme.warning : theme.text }} fontCategory="label">{label}{legacyAadhaarImage ? ' — Existing image: upload PDF or both photos' : file ? ' ✓' : ' — Not uploaded'}</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{editable && <Button label={file ? 'Replace' : 'Upload'} theme={theme} onPress={() => void upload(applicantId, kind, document)} />}{editable && captureKind && <Button label="Capture" variant="secondary" theme={theme} onPress={() => void capture(applicantId, captureKind)} />}{file && <Button label="Preview" disabled={busy || loading} theme={theme} onPress={() => setPreview({ path: `/booking-kyc/submissions/${sub!.id}/files/${file.id}`, name: file.name, mime: file.mime })} />}</View>
+    </View>;
+  };
+  const aadhaarUpload = (applicantId: string) => {
+    const mode = aadhaarMode[applicantId] || (sub?.files.some(file => file.applicant_id === applicantId && file.kind === 'AADHAAR' && ['front', 'back'].includes(file.document_key)) ? 'sides' : 'single');
+    return <View style={{ gap: 10, paddingVertical: 8 }}>
+      <Text style={{ color: theme.text, fontWeight: '700' }}>Aadhaar Document *</Text>
+      <View accessibilityRole="tablist" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {([['single', 'PDF'], ['sides', 'Front & Back Photo']] as const).map(([value, label]) => <Pressable key={value} accessibilityRole="tab" accessibilityState={{ selected: mode === value }} onPress={() => setAadhaarMode(current => ({ ...current, [applicantId]: value }))} style={{ paddingHorizontal: 12, paddingVertical: 9, borderRadius: 20, backgroundColor: mode === value ? theme.primary : theme.surfaceRaised, borderWidth: 1, borderColor: mode === value ? theme.primary : theme.surfaceBorder }}><Text style={{ color: mode === value ? '#fff' : theme.text, fontWeight: '600', fontSize: 12 }}>{label}</Text></Pressable>)}
+      </View>
+      {mode === 'single' ? <View style={{ borderWidth: 1, borderColor: theme.surfaceBorder, borderRadius: 12, padding: 14, gap: 6, alignItems: 'center' }}>
+        <Ionicons name="document-text-outline" size={26} color={theme.primary} />
+        {fileSlot(applicantId, 'AADHAAR', 'Aadhaar Document *')}
+      </View> : <>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {([['front', 'Front Side'], ['back', 'Back Side']] as const).map(([side, label]) => { const savedFile = sub?.files.find(file => file.applicant_id === applicantId && file.kind === 'AADHAAR' && file.document_key === side); return <Pressable key={side} accessibilityRole="button" accessibilityLabel={`Select Aadhaar ${label}`} accessibilityState={{ selected: aadhaarSide[applicantId] === side }} onPress={() => setAadhaarSide(current => ({ ...current, [applicantId]: side }))} style={{ flexGrow: 1, flexBasis: 135, borderWidth: 1, borderColor: aadhaarSide[applicantId] === side ? theme.primary : theme.surfaceBorder, borderRadius: 12, padding: 10, gap: 8, alignItems: 'center', backgroundColor: theme.surface }}>
+            {aadhaarPhotos[applicantId]?.[side] ? <Image source={{ uri: aadhaarPhotos[applicantId][side] }} resizeMode="contain" style={{ width: '100%', height: 105 }} /> : <View style={{ width: '100%', minHeight: 105, borderWidth: 1, borderStyle: 'dashed', borderColor: theme.textMuted, borderRadius: 8, backgroundColor: theme.surfaceRaised, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              {side === 'front' && <Ionicons name="person-circle" size={38} color={theme.textMuted} />}
+              <View style={{ flex: 1, gap: 7 }}>{[1, 2, 3].map(line => <View key={line} style={{ height: 6, borderRadius: 4, backgroundColor: theme.surfaceBorder, width: line === 3 ? '65%' : '90%' }} />)}</View>
+              {side === 'back' && <Ionicons name="qr-code" size={28} color={theme.textMuted} />}
+            </View>}
+            <Text style={{ color: theme.text, fontWeight: '600' }}>{label} *</Text>
+            {savedFile && <Text style={{ color: theme.success, fontSize: 11 }}>Uploaded</Text>}
+            {savedFile && <Button label="Preview" disabled={busy || loading} theme={theme} onPress={() => setPreview({ path: `/booking-kyc/submissions/${sub!.id}/files/${savedFile.id}`, name: savedFile.name, mime: savedFile.mime })} />}
+          </Pressable>; })}
+        </View>
+        {editable && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          <Button label="Upload" theme={theme} disabled={!aadhaarSide[applicantId]} onPress={() => { const side = aadhaarSide[applicantId]; if (side) void chooseAadhaarPhoto(applicantId, side, 'gallery'); }} />
+          <Button label="Capture" theme={theme} variant="secondary" disabled={!aadhaarSide[applicantId]} onPress={() => { const side = aadhaarSide[applicantId]; if (side) void chooseAadhaarPhoto(applicantId, side, 'camera'); }} />
+        </View>}
+      </>}
     </View>;
   };
   return <><LeadPopupSheet visible title={paymentRequest ? "Add Payment" : "Booking & KYC"} theme={theme} busy={busy} onClose={onClose} footer={<View style={{ gap: 8 }}>
@@ -107,11 +173,11 @@ export function BookingKycWizard({ leadId, submissionId, inventoryUnitId, paymen
         {step === 0 && <>
           {data.applicants.map((a, index) => <Card key={a.id} theme={theme}>
             <Text style={{ color: theme.text, fontWeight: '700', fontSize: 18 }}>{index ? `Co-applicant ${index}` : 'Primary Applicant'}</Text>
-            {appFields.map(([key, label]) => key === 'dob' ? <KycDateField key={key} value={a.dob} editable={editable} theme={theme} onChange={value => applicantChange(index, key, value)} /> : <KycField key={key} label={label} value={String(a[key as keyof typeof a] || '')} editable={editable} theme={theme} onChange={value => applicantChange(index, key, value)} multiline={['address','remarks'].includes(key)} />)}
-            {fileSlot(a.id, 'PHOTO', 'Applicant Photo *')}{fileSlot(a.id, 'AADHAAR', 'Aadhaar Document *')}{fileSlot(a.id, 'PAN', 'PAN Document *')}
+            {appFields.map(([key, label]) => key === 'dob' ? <KycDateField key={key} label={label} value={a.dob} editable={editable} theme={theme} onChange={value => applicantChange(index, key, value)} /> : <KycField key={key} label={index ? label.replace(' *', '') : label} value={String(a[key as keyof typeof a] || '')} editable={editable} theme={theme} onChange={value => applicantChange(index, key, value)} multiline={['address','remarks'].includes(key)} />)}
+            {fileSlot(a.id, 'PHOTO', 'Applicant Photo (image only)', '', 'PHOTO')}{aadhaarUpload(a.id)}{fileSlot(a.id, 'PAN', 'PAN Document (front)', '', 'PAN')}
             {a.documents.map((doc, d) => <Card key={doc.id} theme={theme}>
-              {['type','number'].map(key => <KycField key={key} label={'Additional Document ' + key + ' *'} value={doc[key as 'type' | 'number']} editable={editable} theme={theme} onChange={value => setData({ ...data, applicants: data.applicants.map((item, i) => i === index ? { ...item, documents: item.documents.map((document, n) => n === d ? { ...document, [key]: value } : document) } : item) })} />)}
-              {fileSlot(a.id, 'EXTRA', doc.type || 'Additional Document *', doc.id)}
+              {['type','number'].map(key => <KycField key={key} label={'Additional Document ' + key} value={doc[key as 'type' | 'number']} editable={editable} theme={theme} onChange={value => setData({ ...data, applicants: data.applicants.map((item, i) => i === index ? { ...item, documents: item.documents.map((document, n) => n === d ? { ...document, [key]: value } : document) } : item) })} />)}
+              {fileSlot(a.id, 'EXTRA', doc.type || 'Additional Document', doc.id)}
               {editable && <Button label="Remove Document" theme={theme} onPress={() => setData({ ...data, applicants: data.applicants.map((item, i) => i === index ? { ...item, documents: item.documents.filter(document => document.id !== doc.id) } : item) })} />}
             </Card>)}
             {editable && <Button label="Add Document +" theme={theme} onPress={() => setData({ ...data, applicants: data.applicants.map((item, i) => i === index ? { ...item, documents: [...item.documents, { id: entryId(), type: '', number: '' }] } : item) })} />}
@@ -124,17 +190,17 @@ export function BookingKycWizard({ leadId, submissionId, inventoryUnitId, paymen
             <Button label="Re-fill Project from Success / Inventory" theme={theme} onPress={() => setConfirmRefill(true)} />
             {confirmRefill && <><Text style={{ color: theme.warning }}>Replace Project fields with the saved Success/booking and matching inventory details? Your customer/KYC and payment details will remain.</Text><Button label="Confirm Re-fill" theme={theme} onPress={() => void run(async () => { const saved = await persist(); accept(await apiFetch<KycSubmission>(`/booking-kyc/submissions/${saved.id}/prefill-project`, { method: 'POST', body: JSON.stringify({ revision: saved.revision, replace: true }) })); setConfirmRefill(false); setMessage('Project re-filled from saved Success/booking and matching inventory. Please verify the details.'); onChanged?.(); })} /><Button label="Cancel Re-fill" theme={theme} onPress={() => setConfirmRefill(false)} /></>}
           </>}
-          {editable ? <Select label="Project *" value={data.project.project_id} options={[{ value: '', label: 'Select Project' }, ...projects.map(p => ({ value: p.id, label: p.name }))]} theme={theme} onChange={value => { const p = projects.find(item => item.id === value); setData({ ...data, project: { ...data.project, project_id: value, inventory_unit_id: '', address: p?.address || '', property_type: p?.property_type || data.project.property_type } }); }} /> : <Text style={{ color: theme.text }}>Project: {projects.find(p => p.id === data.project.project_id)?.name || '—'}</Text>}
+          {editable ? <Select label="Project" value={data.project.project_id} options={[{ value: '', label: 'Select Project' }, ...projects.map(p => ({ value: p.id, label: p.name }))]} theme={theme} onChange={value => { const p = projects.find(item => item.id === value); setData({ ...data, project: { ...data.project, project_id: value, inventory_unit_id: '', address: p?.address || '', property_type: p?.property_type || data.project.property_type } }); }} /> : <Text style={{ color: theme.text }}>Project: {projects.find(p => p.id === data.project.project_id)?.name || '—'}</Text>}
           {editable && data.project.project_id && <KycUnitPicker projectId={data.project.project_id} theme={theme} onSelect={unit => { const sameUnit = data.project.project_id === unit.project_id && data.project.unit_no?.trim().toUpperCase() === unit.unit_no?.trim().toUpperCase(); setData({ ...data, charges: Number(unit.other_charges) > 0 ? [{ id: entryId(), name: 'Other Charges', amount: unit.other_charges }] : [], project: { ...data.project, ...unit, ...(sameUnit && data.project.booking_value ? { booking_value: data.project.booking_value, deal_source: 'booking' } : {}) } }); }} />}
           <Text style={{ color: theme.textMuted }}>Inventory unit: {data.project.inventory_unit_id ? 'Linked — details below can be verified and corrected' : 'Manual unit — select from inventory to pre-fill available details'}</Text>
-          {editable ? <Select label="Property Type *" value={data.project.property_type} options={[{ value: '', label: 'Select Property Type' }, ...['Flat','Villa','Plot','Commercial'].map(value => ({ value, label: value }))]} theme={theme} onChange={value => projectChange('property_type', value)} /> : <KycField label="Property Type" value={data.project.property_type} theme={theme} editable={false} onChange={() => {}} />}
-          {projectFields.filter(([key]) => !['parking','other_charges','discount_percent','final_deal_amount'].includes(key)).map(([key, label]) => <KycField key={key} label={label} value={data.project[key] || ''} editable={editable} numeric={numeric(key)} multiline={['address','amenities'].includes(key)} theme={theme} onChange={value => projectChange(key, value)} />)}
-          {editable ? <Select label="Parking *" value={data.project.parking} options={[{ value: '', label: 'Select Parking' }, ...['Bike','Car','No'].map(value => ({ value, label: value }))]} theme={theme} onChange={value => projectChange('parking', value)} /> : <KycField label="Parking" value={data.project.parking} editable={false} theme={theme} onChange={() => {}} />}
+          {editable ? <Select label="Property Type" value={data.project.property_type} options={[{ value: '', label: 'Select Property Type' }, ...['Flat','Villa','Plot','Commercial'].map(value => ({ value, label: value }))]} theme={theme} onChange={value => projectChange('property_type', value)} /> : <KycField label="Property Type" value={data.project.property_type} theme={theme} editable={false} onChange={() => {}} />}
+          {projectFields.filter(([key]) => !['parking','other_charges','discount_percent','final_deal_amount'].includes(key)).map(([key, label]) => key === 'booking_date' ? <KycDateField key={key} label={label} birthDate={false} allowFuture value={data.project[key] || ''} editable={editable} theme={theme} onChange={value => projectChange(key, value)} /> : <KycField key={key} label={label} value={data.project[key] || ''} editable={editable} numeric={numeric(key)} multiline={['address','amenities'].includes(key)} theme={theme} onChange={value => projectChange(key, value)} />)}
+          {editable ? <Select label="Parking" value={data.project.parking} options={[{ value: '', label: 'Select Parking' }, ...['Bike','Car','No'].map(value => ({ value, label: value }))]} theme={theme} onChange={value => projectChange('parking', value)} /> : <KycField label="Parking" value={data.project.parking} editable={false} theme={theme} onChange={() => {}} />}
           <Card theme={theme}>
             <Text style={{ color: theme.text, fontWeight: '700' }}>Other Charges</Text>
             {(data.charges || []).map((charge, index) => <View key={charge.id} style={{ gap: 6 }}>
-              <KycField label="Charge Name *" value={charge.name} editable={editable} theme={theme} onChange={value => setData({ ...data, charges: data.charges!.map((item, i) => i === index ? { ...item, name: value } : item) })} />
-              <KycField label="Charge Amount *" value={charge.amount} editable={editable} numeric theme={theme} onChange={value => setData({ ...data, charges: data.charges!.map((item, i) => i === index ? { ...item, amount: value } : item) })} />
+              <KycField label="Charge Name" value={charge.name} editable={editable} theme={theme} onChange={value => setData({ ...data, charges: data.charges!.map((item, i) => i === index ? { ...item, name: value } : item) })} />
+              <KycField label="Charge Amount" value={charge.amount} editable={editable} numeric theme={theme} onChange={value => setData({ ...data, charges: data.charges!.map((item, i) => i === index ? { ...item, amount: value } : item) })} />
               {editable && <Button label="Remove Charge" theme={theme} onPress={() => setData({ ...data, charges: data.charges!.filter((_, i) => i !== index) })} />}
             </View>)}
             {editable && (data.charges || []).length < 30 && <Button label="Add Charge +" theme={theme} onPress={() => setData({ ...data, charges: [...(data.charges || []), { id: entryId(), name: '', amount: '' }] })} />}
@@ -147,18 +213,18 @@ export function BookingKycWizard({ leadId, submissionId, inventoryUnitId, paymen
             <Text style={{ color: theme.text }}>After Discount: INR {kycFinal(data.project)} (Total Price - Discount)</Text>
             {!!data.project.booking_value && <Text style={{ color: theme.text }}>Saved Booking Value: INR {data.project.booking_value}</Text>}
             {editable ? <Select label="Final Deal Amount From" value={data.project.deal_source || 'manual'} options={[{ value: 'calculated', label: 'Total Price - Discount' }, ...(data.project.booking_value ? [{ value: 'booking', label: 'Saved Booking Value' }] : []), { value: 'manual', label: 'Enter Final Deal Amount' }]} theme={theme} onChange={value => projectChange('deal_source', value)} /> : <Text style={{ color: theme.textMuted }}>Final Deal From: {data.project.deal_source || 'manual'}</Text>}
-            <KycField label="Final Deal Amount *" value={data.project.final_deal_amount || ''} editable={editable && (!data.project.deal_source || data.project.deal_source === 'manual')} numeric theme={theme} onChange={value => projectChange('final_deal_amount', value)} />
+            <KycField label="Final Deal Amount" value={data.project.final_deal_amount || ''} editable={editable && (!data.project.deal_source || data.project.deal_source === 'manual')} numeric theme={theme} onChange={value => projectChange('final_deal_amount', value)} />
           </Card>
         </>}
         {step === 2 && <>
           {data.payments.map((payment, index) => <Card key={payment.id || String(index)} theme={theme}>
             <Text style={{ color: theme.text, fontWeight: '700' }}>Payment {index + 1}</Text>
-            <KycDateField label="Payment Date *" birthDate={false} value={payment.date || ''} editable={editable} theme={theme} onChange={value => paymentChange(index, 'date', value)} />
-            {editable ? <Select label="Payment Type *" value={payment.type || ''} options={[{ value: '', label: 'Select Payment Type' }, ...kycPaymentTypes, ...(payment.type && !kycPaymentTypes.some(type => type.value === payment.type) ? [{ value: payment.type, label: payment.type.replace(/_/g, ' ') }] : [])]} theme={theme} onChange={value => paymentChange(index, 'type', value)} /> : <KycField label="Payment Type" value={kycPaymentTypes.find(type => type.value === payment.type)?.label || payment.type || ''} editable={false} theme={theme} onChange={() => {}} />}
-            {payment.type === 'OTHER' && <KycField label="Other Payment Type *" value={payment.type_other || ''} editable={editable} theme={theme} onChange={value => paymentChange(index, 'type_other', value)} />}
-            {editable ? <Select label="Payment Mode *" value={payment.mode} options={[{ value: '', label: 'Select Payment Mode' }, ...['UPI','Bank Transfer','Cheque','Cash','Card','Other'].map(value => ({ value, label: value }))]} theme={theme} onChange={value => { if (value !== payment.mode) setData({ ...data, payments: data.payments.map((p, i) => i === index ? { ...p, mode: value, reference: '', bank: '' } : p) }); }} /> : <KycField label="Payment Mode" value={payment.mode} editable={false} theme={theme} onChange={() => {}} />}
-            {paymentReferenceFields(payment.mode).map(field => <KycField key={field.key} label={field.label} value={payment[field.key] || ''} editable={editable} theme={theme} onChange={value => paymentChange(index, field.key, value)} />)}
-            {paymentFields.map(([key, label]) => <KycField key={key} label={label} value={payment[key] || ''} editable={editable} numeric={key === 'amount'} theme={theme} onChange={value => paymentChange(index, key, value)} />)}
+            <KycDateField label="Payment Date" birthDate={false} value={payment.date || ''} editable={editable} theme={theme} onChange={value => paymentChange(index, 'date', value)} />
+            {editable ? <Select label="Payment Type" value={payment.type || ''} options={[{ value: '', label: 'Select Payment Type' }, ...kycPaymentTypes, ...(payment.type && !kycPaymentTypes.some(type => type.value === payment.type) ? [{ value: payment.type, label: payment.type.replace(/_/g, ' ') }] : [])]} theme={theme} onChange={value => paymentChange(index, 'type', value)} /> : <KycField label="Payment Type" value={kycPaymentTypes.find(type => type.value === payment.type)?.label || payment.type || ''} editable={false} theme={theme} onChange={() => {}} />}
+            {payment.type === 'OTHER' && <KycField label="Other Payment Type" value={payment.type_other || ''} editable={editable} theme={theme} onChange={value => paymentChange(index, 'type_other', value)} />}
+            {editable ? <Select label="Payment Mode" value={payment.mode} options={[{ value: '', label: 'Select Payment Mode' }, ...['UPI','Bank Transfer','Cheque','Cash','Card','Other'].map(value => ({ value, label: value }))]} theme={theme} onChange={value => { if (value !== payment.mode) setData({ ...data, payments: data.payments.map((p, i) => i === index ? { ...p, mode: value, reference: '', bank: '' } : p) }); }} /> : <KycField label="Payment Mode" value={payment.mode} editable={false} theme={theme} onChange={() => {}} />}
+            {paymentReferenceFields(payment.mode).map(field => <KycField key={field.key} label={field.label.replace(' *', '')} value={payment[field.key] || ''} editable={editable} theme={theme} onChange={value => paymentChange(index, field.key, value)} />)}
+            {paymentFields.map(([key, label]) => <KycField key={key} label={key === 'amount' && paymentRequest ? 'Amount *' : label} value={payment[key] || ''} editable={editable} numeric={key === 'amount'} theme={theme} onChange={value => paymentChange(index, key, value)} />)}
             {fileSlot('', 'PAYMENT_PROOF', 'Payment Proof (optional: screenshot / PDF)', payment.id)}
             <Text style={{ color: theme.textMuted }}>Amount in Words: {amountInWords(payment.amount || '') || '—'}</Text>
             {editable && <Button label="Remove Payment" theme={theme} onPress={() => setData({ ...data, payments: data.payments.filter((_, i) => i !== index) })} />}
@@ -166,9 +232,9 @@ export function BookingKycWizard({ leadId, submissionId, inventoryUnitId, paymen
           {editable && <Button label="Add Payment +" theme={theme} onPress={() => setData({ ...data, payments: [...data.payments, { id: entryId(), date: paymentRequest ? new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10) : data.project.booking_date || '', type: paymentRequest ? 'INSTALLMENT' : 'TOKEN_MONEY', mode: 'UPI', reference: '', bank: '', amount: '', receiver: '', remarks: '' }] })} />}
           {!paymentRequest && <><Text style={{ color: theme.text, fontWeight: '700' }}>Next Due Details</Text>
           {data.dues.map((due, index) => <Card key={due.id || String(index)} theme={theme}>
-            <KycField label="Next Due Amount *" value={due.amount || ''} numeric editable={editable} theme={theme} onChange={value => dueChange(index, 'amount', value)} />
-            <KycDateField label="Next Due Date *" birthDate={false} allowFuture value={due.date || ''} editable={editable} theme={theme} onChange={value => dueChange(index, 'date', value)} />
-            {editable ? <Select label="Payment Stage *" value={due.stage || ''} options={[{ value: '', label: 'Select Payment Stage' }, ...kycPaymentStages, ...(due.stage && !kycPaymentStages.some(stage => stage.value === due.stage) ? [{ value: due.stage, label: due.stage.replace(/_/g, ' ') }] : [])]} theme={theme} onChange={value => dueChange(index, 'stage', value)} /> : <KycField label="Payment Stage" value={kycPaymentStages.find(stage => stage.value === due.stage)?.label || due.stage || ''} editable={false} theme={theme} onChange={() => {}} />}
+            <KycField label="Next Due Amount" value={due.amount || ''} numeric editable={editable} theme={theme} onChange={value => dueChange(index, 'amount', value)} />
+            <KycDateField label="Next Due Date" birthDate={false} allowFuture value={due.date || ''} editable={editable} theme={theme} onChange={value => dueChange(index, 'date', value)} />
+            {editable ? <Select label="Payment Stage" value={due.stage || ''} options={[{ value: '', label: 'Select Payment Stage' }, ...kycPaymentStages, ...(due.stage && !kycPaymentStages.some(stage => stage.value === due.stage) ? [{ value: due.stage, label: due.stage.replace(/_/g, ' ') }] : [])]} theme={theme} onChange={value => dueChange(index, 'stage', value)} /> : <KycField label="Payment Stage" value={kycPaymentStages.find(stage => stage.value === due.stage)?.label || due.stage || ''} editable={false} theme={theme} onChange={() => {}} />}
             <KycField label="Remarks" value={due.remarks || ''} multiline editable={editable} theme={theme} onChange={value => dueChange(index, 'remarks', value)} />
             {editable && <Button label="Remove Due" theme={theme} onPress={() => setData({ ...data, dues: data.dues.filter((_, i) => i !== index) })} />}
           </Card>)} 

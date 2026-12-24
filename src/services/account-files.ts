@@ -1,18 +1,19 @@
 import { Platform } from 'react-native';
 import { File as NativeFile, Paths, UploadType } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import type { ImagePickerAsset } from 'expo-image-picker';
 import { API_BASE_URL } from './api';
 import { getAccessToken } from './session';
 
 type SelectedFile = { name: string; size: number; type: string; web?: File; native?: NativeFile };
-async function chooseFiles(): Promise<SelectedFile[]> {
+async function chooseFiles(accept?: string): Promise<SelectedFile[]> {
   if (Platform.OS !== 'web') {
     const result = await NativeFile.pickFileAsync({ multipleFiles: true });
     return result.canceled ? [] : result.result.map(file => ({ native: file, name: file.name, size: file.size, type: file.type }));
   }
   return new Promise(resolve => {
     const input = document.createElement('input');
-    input.type = 'file'; input.multiple = true;
+    input.type = 'file'; input.multiple = true; if (accept) input.accept = accept;
     input.addEventListener('change', () => resolve(Array.from(input.files || []).map(file => ({ web: file, name: file.name, size: file.size, type: file.type }))));
     input.addEventListener('cancel', () => resolve([]));
     input.click();
@@ -39,11 +40,29 @@ export async function uploadAccountFiles(recordId: string) {
   }
 }
 
-export async function uploadBookingKycFile<T>(submissionId: string, metadata: Record<string, string>): Promise<T | null> {
-  const files = await chooseFiles();
+export async function uploadBookingKycFile<T>(submissionId: string, metadata: Record<string, string>, captured?: ImagePickerAsset): Promise<T | null> {
+  let files: SelectedFile[];
+  if (captured) {
+    if (Platform.OS === 'web') {
+      if (!captured.file) throw new Error('Unable to access the captured photo. Please try again.');
+      files = [{ web: captured.file, name: captured.file.name || 'capture.jpg', size: captured.file.size, type: captured.file.type || 'image/jpeg' }];
+    } else {
+      const file = new NativeFile(captured.uri);
+      files = [{ native: file, name: captured.fileName || 'capture.jpg', size: captured.fileSize ?? file.size, type: captured.mimeType || file.type || 'image/jpeg' }];
+    }
+  } else {
+    files = await chooseFiles(metadata.kind === 'PHOTO' ? 'image/jpeg,image/png,image/webp' : metadata.kind === 'AADHAAR' && !metadata.document_key ? 'application/pdf' : undefined);
+  }
   if (!files.length) return null;
   if (files.length !== 1 || files[0].size > 10 * 1024 * 1024) throw new Error('Choose one document up to 10 MB.');
   const file = files[0], token = await getAccessToken();
+  const type = String(file.type || '').toLowerCase();
+  const filename = file.name.toLowerCase();
+  const isImage = ['image/jpeg', 'image/png', 'image/webp'].includes(type) || !type && /\.(jpe?g|png|webp)$/.test(filename);
+  const isPdf = type === 'application/pdf' || !type && filename.endsWith('.pdf');
+  if (metadata.kind === 'PHOTO' && !isImage) throw new Error('Applicant photo must be a JPG, PNG or WEBP image.');
+  if (metadata.kind === 'AADHAAR' && !metadata.document_key && !isPdf) throw new Error('Choose a PDF for Aadhaar, or upload both photos.');
+  if (metadata.kind === 'AADHAAR' && metadata.document_key && !isImage) throw new Error('Aadhaar front and back must be JPG, PNG or WEBP images.');
   if (!token) throw new Error('Please login to continue.');
   const url = `${API_BASE_URL}/booking-kyc/submissions/${encodeURIComponent(submissionId)}/files?${new URLSearchParams(metadata)}`;
   let status: number, raw: string;

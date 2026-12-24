@@ -6,6 +6,7 @@ import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemeColors } from '../theme/colors';
 import { LeadSearchItem } from '../types/lead';
+import { formatLeadCreatedTime } from '../services/lead-created-time';
 
 export function LeadSearchDetail({ lead, onBack, onFollowUp, theme }: { lead: LeadSearchItem; onBack: () => void; onFollowUp: () => void; theme: ThemeColors }) {
   const [emailOpen, setEmailOpen] = useState(false);
@@ -15,6 +16,8 @@ export function LeadSearchDetail({ lead, onBack, onFollowUp, theme }: { lead: Le
     ['Project', lead.project],
     ['Status', lead.status],
     ['Source', lead.source],
+    ['Created By', lead.created_by_name || 'Unknown'],
+    ['Created On', formatLeadCreatedTime(lead)],
     ['City', lead.city],
     ['Response', [lead.response, lead.sub_response].filter(Boolean).join(' · ')],
     ['Next follow-up', lead.next_followup],
