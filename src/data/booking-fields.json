@@ -1,0 +1,478 @@
+{
+  "groups": [
+    {
+      "title": "Booking & payment",
+      "fields": [
+        {
+          "key": "booking_reference",
+          "label": "Booking reference",
+          "type": "text"
+        },
+        {
+          "key": "booking_date",
+          "label": "Booking date",
+          "type": "date"
+        },
+        {
+          "key": "project",
+          "label": "Project name",
+          "type": "text"
+        },
+        {
+          "key": "project_address",
+          "label": "Project address",
+          "type": "text"
+        },
+        {
+          "key": "amount",
+          "label": "Booking amount (INR)",
+          "type": "number"
+        },
+        {
+          "key": "amount_words",
+          "label": "Amount in words",
+          "type": "text"
+        },
+        {
+          "key": "reference",
+          "label": "Draft / cheque / online reference",
+          "type": "text"
+        },
+        {
+          "key": "payment_date",
+          "label": "Payment date",
+          "type": "date"
+        },
+        {
+          "key": "bank",
+          "label": "Drawn on / bank name",
+          "type": "text"
+        },
+        {
+          "key": "property_type",
+          "label": "Property type",
+          "type": "select",
+          "options": [
+            "Villa",
+            "Flat",
+            "Plot"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "First applicant",
+      "fields": [
+        {
+          "key": "a1_name",
+          "label": "Full name with title",
+          "type": "text"
+        },
+        {
+          "key": "a1_relation",
+          "label": "Son / wife / daughter of",
+          "type": "text"
+        },
+        {
+          "key": "a1_company",
+          "label": "Company / firm name",
+          "type": "text"
+        },
+        {
+          "key": "a1_profession",
+          "label": "Profession",
+          "type": "text"
+        },
+        {
+          "key": "a1_designation",
+          "label": "Designation",
+          "type": "text"
+        },
+        {
+          "key": "a1_dob",
+          "label": "Date of birth",
+          "type": "date"
+        },
+        {
+          "key": "a1_nationality",
+          "label": "Nationality",
+          "type": "text"
+        },
+        {
+          "key": "a1_resident",
+          "label": "Residential status",
+          "type": "select",
+          "options": [
+            "Resident",
+            "Non-Resident",
+            "Foreign National of Indian Origin"
+          ]
+        },
+        {
+          "key": "a1_address",
+          "label": "Residential address",
+          "type": "text"
+        },
+        {
+          "key": "a1_pin",
+          "label": "PIN code",
+          "type": "text"
+        },
+        {
+          "key": "a1_office",
+          "label": "Office address",
+          "type": "text"
+        },
+        {
+          "key": "a1_home_phone",
+          "label": "Residence telephone",
+          "type": "text"
+        },
+        {
+          "key": "a1_office_phone",
+          "label": "Office telephone",
+          "type": "text"
+        },
+        {
+          "key": "a1_mobile",
+          "label": "Mobile",
+          "type": "text"
+        },
+        {
+          "key": "a1_fax",
+          "label": "Fax",
+          "type": "text"
+        },
+        {
+          "key": "a1_email",
+          "label": "Email",
+          "type": "email"
+        },
+        {
+          "key": "a1_pan",
+          "label": "PAN / ward number",
+          "type": "text"
+        },
+        {
+          "key": "a1_passport",
+          "label": "Passport number",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "title": "Second applicant (optional)",
+      "fields": [
+        {
+          "key": "a2_name",
+          "label": "Full name with title",
+          "type": "text"
+        },
+        {
+          "key": "a2_relation",
+          "label": "Son / wife / daughter of",
+          "type": "text"
+        },
+        {
+          "key": "a2_company",
+          "label": "Company / firm name",
+          "type": "text"
+        },
+        {
+          "key": "a2_profession",
+          "label": "Profession",
+          "type": "text"
+        },
+        {
+          "key": "a2_designation",
+          "label": "Designation",
+          "type": "text"
+        },
+        {
+          "key": "a2_dob",
+          "label": "Date of birth",
+          "type": "date"
+        },
+        {
+          "key": "a2_nationality",
+          "label": "Nationality",
+          "type": "text"
+        },
+        {
+          "key": "a2_resident",
+          "label": "Residential status",
+          "type": "select",
+          "options": [
+            "Resident",
+            "Non-Resident",
+            "Foreign National of Indian Origin"
+          ]
+        },
+        {
+          "key": "a2_address",
+          "label": "Residential address",
+          "type": "text"
+        },
+        {
+          "key": "a2_office",
+          "label": "Office address",
+          "type": "text"
+        },
+        {
+          "key": "a2_home_phone",
+          "label": "Residence telephone",
+          "type": "text"
+        },
+        {
+          "key": "a2_office_phone",
+          "label": "Office telephone",
+          "type": "text"
+        },
+        {
+          "key": "a2_mobile",
+          "label": "Mobile",
+          "type": "text"
+        },
+        {
+          "key": "a2_fax",
+          "label": "Fax",
+          "type": "text"
+        },
+        {
+          "key": "a2_email",
+          "label": "Email",
+          "type": "email"
+        },
+        {
+          "key": "a2_pan",
+          "label": "PAN / ward number",
+          "type": "text"
+        },
+        {
+          "key": "a2_passport",
+          "label": "Passport number",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "title": "Firm / company / HUF / trust (if applicable)",
+      "fields": [
+        {
+          "key": "firm_name",
+          "label": "Entity name",
+          "type": "text"
+        },
+        {
+          "key": "firm_type",
+          "label": "Entity type",
+          "type": "select",
+          "options": [
+            "Partnership",
+            "Proprietorship",
+            "HUF",
+            "Trust",
+            "Company Pvt. Ltd."
+          ]
+        },
+        {
+          "key": "firm_address",
+          "label": "Principal place of business",
+          "type": "text"
+        },
+        {
+          "key": "firm_representative",
+          "label": "Authorised representative and role",
+          "type": "text"
+        },
+        {
+          "key": "firm_relation",
+          "label": "Son / daughter / wife of",
+          "type": "text"
+        },
+        {
+          "key": "firm_residence",
+          "label": "Representative address",
+          "type": "text"
+        },
+        {
+          "key": "firm_phone",
+          "label": "Telephone",
+          "type": "text"
+        },
+        {
+          "key": "firm_mobile",
+          "label": "Mobile",
+          "type": "text"
+        },
+        {
+          "key": "firm_fax",
+          "label": "Fax",
+          "type": "text"
+        },
+        {
+          "key": "firm_email",
+          "label": "Email",
+          "type": "email"
+        },
+        {
+          "key": "firm_pan",
+          "label": "PAN / ward number",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "title": "Unit & payment plan",
+      "fields": [
+        {
+          "key": "unit",
+          "label": "Unit number",
+          "type": "text"
+        },
+        {
+          "key": "floor",
+          "label": "Floor",
+          "type": "text"
+        },
+        {
+          "key": "unit_type",
+          "label": "Unit type",
+          "type": "text"
+        },
+        {
+          "key": "tower",
+          "label": "Tower / block",
+          "type": "text"
+        },
+        {
+          "key": "super_area",
+          "label": "Super area (sq.ft.)",
+          "type": "number"
+        },
+        {
+          "key": "carpet_area",
+          "label": "Carpet area (sq.ft.)",
+          "type": "number"
+        },
+        {
+          "key": "plan",
+          "label": "Payment plan",
+          "type": "select",
+          "options": [
+            "CLP",
+            "Down Payment Plan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Office use & declaration",
+      "fields": [
+        {
+          "key": "applicant_count",
+          "label": "Number of applicants",
+          "type": "number"
+        },
+        {
+          "key": "source_mode",
+          "label": "Direct / Agent and agent name",
+          "type": "text"
+        },
+        {
+          "key": "bank_type",
+          "label": "Applicant bank account type",
+          "type": "select",
+          "options": [
+            "Savings",
+            "Current",
+            "NRE",
+            "NRO",
+            "Foreign Nationals"
+          ]
+        },
+        {
+          "key": "check_0",
+          "label": "Personal details complete",
+          "type": "select",
+          "options": [
+            "Yes",
+            "No",
+            "N/A"
+          ]
+        },
+        {
+          "key": "check_1",
+          "label": "Entity resolution / authorisation received",
+          "type": "select",
+          "options": [
+            "Yes",
+            "No",
+            "N/A"
+          ]
+        },
+        {
+          "key": "check_2",
+          "label": "Booking cheque / draft verified",
+          "type": "select",
+          "options": [
+            "Yes",
+            "No",
+            "N/A"
+          ]
+        },
+        {
+          "key": "check_3",
+          "label": "Form dated, signed and stamped",
+          "type": "select",
+          "options": [
+            "Yes",
+            "No",
+            "N/A"
+          ]
+        },
+        {
+          "key": "remarks",
+          "label": "Other remarks",
+          "type": "textarea"
+        },
+        {
+          "key": "booked_by",
+          "label": "Booked by",
+          "type": "text"
+        },
+        {
+          "key": "checked_by",
+          "label": "Checked by",
+          "type": "text"
+        },
+        {
+          "key": "approved_by",
+          "label": "Approved by",
+          "type": "text"
+        },
+        {
+          "key": "place",
+          "label": "Declaration place",
+          "type": "text"
+        },
+        {
+          "key": "declaration_date",
+          "label": "Declaration date",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "priceRows": [
+    "Basic Price",
+    "Discount",
+    "Basic Price After Discount",
+    "Corner PLC",
+    "Development Charge",
+    "Electrification Charges",
+    "Club Membership",
+    "IFMS",
+    "GST"
+  ]
+}

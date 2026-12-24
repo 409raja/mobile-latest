@@ -1,0 +1,832 @@
+[
+  {
+    "id": "admin",
+    "label": "Admin",
+    "items": [
+      {
+        "id": "add-company",
+        "label": "Add Company",
+        "href": "admin/add_company.html"
+      },
+      {
+        "id": "lead-records",
+        "label": "Lead Records",
+        "href": "/dashboard-cms/employee/leads"
+      },
+      {
+        "id": "master",
+        "label": "Master",
+        "children": [
+          {
+            "id": "country-state-city",
+            "label": "Add Country/State/City",
+            "href": "/dashboard-cms/masters/all-masters"
+          },
+          {
+            "id": "zone-location",
+            "label": "Zone/Location/Locality Master",
+            "href": "/dashboard-cms/masters/zone-location"
+          }
+        ]
+      },
+      {
+        "id": "admin-setup",
+        "label": "Admin Setup",
+        "children": [
+          {
+            "id": "enquiry-edit",
+            "label": "Enquiry Edit/Delete",
+            "href": "admin/enquiry_edit.html"
+          },
+          {
+            "id": "mass-dump",
+            "label": "Mass Dump",
+            "href": "admin/mass_dump.html"
+          },
+          {
+            "id": "enquiry-config",
+            "label": "Enquiry Form Configuration",
+            "href": "admin/enquiry_config.html"
+          },
+          {
+            "id": "followup-filter",
+            "label": "Followup Filter",
+            "href": "admin/followup_filter.html"
+          },
+          {
+            "id": "user-license",
+            "label": "User License Limit",
+            "href": "admin/user_license.html"
+          }
+        ]
+      },
+      {
+        "id": "channel-partner",
+        "label": "Channel Partner",
+        "children": [
+          {
+            "id": "application",
+            "label": "Application",
+            "href": "admin/channel_application.html"
+          },
+          {
+            "id": "view-edit",
+            "label": "View/Edit",
+            "href": "admin/channel_view.html"
+          }
+        ]
+      },
+      {
+        "id": "role-menu",
+        "label": "Role and Menu",
+        "children": [
+          {
+            "id": "role-creation",
+            "label": "Role Creation",
+            "href": "/dashboard-cms/rbac/roles"
+          },
+          {
+            "id": "set-menu-role",
+            "label": "Set Menu Role Wise",
+            "href": "/dashboard-cms/rbac/menu-role"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "employee-login",
+    "label": "Employee/Login",
+    "items": [
+      {
+        "id": "employee-setup",
+        "label": "Setup",
+        "children": [
+          {
+            "id": "setup-master",
+            "label": "Primary Data",
+            "href": "/dashboard-cms/employee-login/setup"
+          }
+        ]
+      },
+      {
+        "id": "employee",
+        "label": "Employee",
+        "children": [
+          {
+            "id": "add-employee",
+            "label": "Add/Edit Employee",
+            "href": "/dashboard-cms/employee-login/employee"
+          },
+          {
+            "id": "team-employee",
+            "label": "Team Wise Employee",
+            "href": "A_E_L/team_employee.html"
+          }
+        ]
+      },
+      {
+        "id": "login",
+        "label": "Login",
+        "children": [
+          {
+            "id": "create-login",
+            "label": "Create Login",
+            "href": "/dashboard-cms/employee-login/login/create"
+          },
+          {
+            "id": "view-login",
+            "label": "View Login",
+            "href": "/dashboard-cms/employee-login/login/view"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "label": "Security",
+        "children": [
+          {
+            "id": "change-password",
+            "label": "Change Password",
+            "href": "/dashboard-cms/employee-login/security/password"
+          },
+          {
+            "id": "device-approval",
+            "label": "Device Approval",
+            "href": "/dashboard-cms/employee-login/security/devices"
+          },
+          {
+            "id": "login-history",
+            "label": "Login History",
+            "children": [
+              {
+                "id": "employee-wise",
+                "label": "Employee Wise",
+                "href": "/dashboard-cms/employee-login/security/history/employee"
+              },
+              {
+                "id": "date-wise",
+                "label": "Date Wise",
+                "href": "/dashboard-cms/employee-login/security/history/date"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "label": "Set Up",
+    "items": [
+      {
+        "id": "project-creation",
+        "label": "Project Creation",
+        "children": [
+          {
+            "id": "add-project",
+            "label": "Add Project",
+            "href": "/dashboard-cms/setup/projects"
+          },
+          {
+            "id": "ai-sales-assistant",
+            "label": "AI Sales Assistant",
+            "href": "/dashboard-cms/setup/ai-sales-assistant"
+          },
+          {
+            "id": "global-unit",
+            "label": "Global Unit Type",
+            "href": "/dashboard-cms/setup/global-unit-types"
+          },
+          {
+            "id": "project-unit",
+            "label": "Project Unit Type",
+            "href": "/dashboard-cms/setup/project-unit-types"
+          },
+          {
+            "id": "payment-plan",
+            "label": "Payment Plan Creation",
+            "href": "/dashboard-cms/setup/payment-plans"
+          }
+        ]
+      },
+      {
+        "id": "enquiry-setup",
+        "label": "Enquiry Setup",
+        "children": [
+          {
+            "id": "all-masters",
+            "label": "All Masters",
+            "href": "Setup/all_masters.html"
+          },
+          {
+            "id": "profession",
+            "label": "Profession",
+            "href": "Setup/profession.html"
+          },
+          {
+            "id": "project-document",
+            "label": "Project Document",
+            "href": "Setup/project_doc.html"
+          },
+          {
+            "id": "bulk-tag",
+            "label": "Bulk Tagging Master",
+            "href": "Setup/bulk_tag.html"
+          }
+        ]
+      },
+      {
+        "id": "channel-config",
+        "label": "Channel Configuration",
+        "children": [
+          {
+            "id": "channel-master",
+            "label": "Channel Master",
+            "href": "Setup/channel_master.html"
+          },
+          {
+            "id": "channel-account",
+            "label": "Channel Account",
+            "href": "Setup/channel_account.html"
+          },
+          {
+            "id": "lead-queue",
+            "label": "Lead Allocation Queue",
+            "href": "Setup/lead_queue.html"
+          },
+          {
+            "id": "account-queue",
+            "label": "Channel Account Wise Queue",
+            "href": "Setup/account_queue.html"
+          },
+          {
+            "id": "project-mapping",
+            "label": "Channel Project Mapping",
+            "href": "Setup/project_mapping.html"
+          },
+          {
+            "id": "user-queue",
+            "label": "User Active-Inactive From Queues",
+            "href": "Setup/user_queue.html"
+          },
+          {
+            "id": "auto-transfer",
+            "label": "Auto Transfer Queue",
+            "href": "Setup/auto_transfer.html"
+          },
+          {
+            "id": "setup-help",
+            "label": "Help",
+            "href": "Setup/help.html"
+          }
+        ]
+      },
+      {
+        "id": "ivr-setup",
+        "label": "IVR Setup",
+        "children": [
+          {
+            "id": "add-number",
+            "label": "Add Number",
+            "href": "Setup/add_number.html"
+          },
+          {
+            "id": "agent-mapping",
+            "label": "Agent Mapping",
+            "href": "Setup/agent_mapping.html"
+          },
+          {
+            "id": "outbound-config",
+            "label": "Agent Outbound Call Configuration",
+            "href": "Setup/outbound_config.html"
+          }
+        ]
+      },
+      {
+        "id": "roi",
+        "label": "ROI",
+        "children": [
+          {
+            "id": "vendor",
+            "label": "Vendor Master",
+            "href": "Setup/vendor.html"
+          },
+          {
+            "id": "advertisement",
+            "label": "Add Advertisement",
+            "href": "Setup/advertisement.html"
+          },
+          {
+            "id": "ivr-mapping",
+            "label": "IVR Advertisement Mapping",
+            "href": "Setup/ivr_mapping.html"
+          }
+        ]
+      },
+      {
+        "id": "mobile-app",
+        "label": "Mobile App",
+        "children": [
+          {
+            "id": "app-permissions",
+            "label": "App Permissions",
+            "href": "Setup/app_permission.html"
+          },
+          {
+            "id": "salary-mapping",
+            "label": "Employee Salary-Incentive Mapping",
+            "href": "Setup/salary_mapping.html"
+          }
+        ]
+      },
+      {
+        "id": "import-utility",
+        "label": "Import Utility",
+        "children": [
+          {
+            "id": "import-enquiries",
+            "label": "Import Enquiries",
+            "href": "Setup/import.html"
+          }
+        ]
+      },
+      {
+        "id": "api-help",
+        "label": "API Integration Help",
+        "href": "Setup/api_help.html"
+      }
+    ]
+  },
+  {
+    "id": "enquiry",
+    "label": "Enquiry",
+    "items": [
+      {
+        "id": "form",
+        "label": "Form",
+        "href": "/dashboard-cms/enquiry/form"
+      },
+      {
+        "id": "feedback",
+        "label": "Feed Back",
+        "href": "Ad_enquiry/feedback.html"
+      },
+      {
+        "id": "followup",
+        "label": "Followup",
+        "href": "/dashboard-cms/enquiry/followup"
+      },
+      {
+        "id": "transfer",
+        "label": "Transfer",
+        "href": "/dashboard-cms/enquiry/transfer"
+      },
+      {
+        "id": "team-reports",
+        "label": "Team Wise Reports",
+        "children": [
+          {
+            "id": "daily-work",
+            "label": "Daily Work",
+            "href": "/dashboard-cms/reports/team/daily-work"
+          },
+          {
+            "id": "daily-enquiry",
+            "label": "Daily Enquiry",
+            "href": "/dashboard-cms/reports/team/daily-enquiry"
+          },
+          {
+            "id": "source-wise",
+            "label": "Source Wise",
+            "children": [
+              {
+                "id": "source-count",
+                "label": "Source Wise Enquiry Count/Details",
+                "href": "enquiry/team_wise/source_wise1.html"
+              },
+              {
+                "id": "source-quarter",
+                "label": "Sourcewise Quarterly Report",
+                "href": "Ad_enquiry/5/source_quarter.html"
+              },
+              {
+                "id": "employee-source",
+                "label": "Employee Source Enquiry",
+                "href": "Ad_enquiry/5/employee_source.html"
+              }
+            ]
+          },
+          {
+            "id": "employee-wise",
+            "label": "Employee Wise",
+            "children": [
+              {
+                "id": "ageing",
+                "label": "Ageing",
+                "href": "Ad_enquiry/5/ageing.html"
+              },
+              {
+                "id": "enquiry-owner",
+                "label": "Enquiry Owner",
+                "href": "Ad_enquiry/5/enquiry_owner.html"
+              },
+              {
+                "id": "status-count",
+                "label": "Enquiry Status Count/Details",
+                "href": "Ad_enquiry/5/status_count.html"
+              },
+              {
+                "id": "employee-transfer",
+                "label": "Employee Wise Transfer",
+                "href": "Ad_enquiry/5/transfer_emp.html"
+              },
+              {
+                "id": "qualified",
+                "label": "Enquiry Qualified Non Qualified",
+                "href": "Ad_enquiry/5/qualified.html"
+              }
+            ]
+          },
+          {
+            "id": "chart-wise",
+            "label": "Chart Wise",
+            "children": [
+              {
+                "id": "chart-report",
+                "label": "Chart Report",
+                "href": "Ad_enquiry/5/chart.html"
+              },
+              {
+                "id": "day-time",
+                "label": "Day and Time wise Enquiries",
+                "href": "Ad_enquiry/5/day_time.html"
+              },
+              {
+                "id": "enquiry-dashboard",
+                "label": "Dashboard",
+                "href": "Ad_enquiry/5/dashboard.html"
+              }
+            ]
+          },
+          {
+            "id": "enquiry-type",
+            "label": "Enquiry Type",
+            "children": [
+              {
+                "id": "summary",
+                "label": "Summary",
+                "href": "Ad_enquiry/5/summary.html"
+              },
+              {
+                "id": "avg-enquiry",
+                "label": "Employee Wise Avg. Enquiry",
+                "href": "Ad_enquiry/5/avg_enquiry.html"
+              },
+              {
+                "id": "type-status",
+                "label": "Enquiry Type Status",
+                "href": "Ad_enquiry/5/type_status.html"
+              }
+            ]
+          },
+          {
+            "id": "site-visit",
+            "label": "Site/Client Visit",
+            "children": [
+              {
+                "id": "site-details",
+                "label": "Site/Client Details",
+                "href": "Ad_enquiry/5/site_details.html"
+              },
+              {
+                "id": "date-site",
+                "label": "Date Wise Site Visit",
+                "href": "Ad_enquiry/5/date_site.html"
+              },
+              {
+                "id": "date-meeting",
+                "label": "Date Wise SV/Meeting",
+                "href": "Ad_enquiry/5/date_meeting.html"
+              }
+            ]
+          },
+          {
+            "id": "response-wise",
+            "label": "Response Wise",
+            "children": [
+              {
+                "id": "stage-followup",
+                "label": "Stage Wise Followup",
+                "href": "Ad_enquiry/5/stage_followup.html"
+              }
+            ]
+          },
+          {
+            "id": "reporting-tools",
+            "label": "Reporting Tools",
+            "children": [
+              {
+                "id": "last-remark",
+                "label": "Last Remark Report",
+                "href": "Ad_enquiry/5/last_remark.html"
+              },
+              {
+                "id": "followup-delay",
+                "label": "First Follow-up Delay",
+                "href": "Ad_enquiry/5/followup_delay.html"
+              }
+            ]
+          },
+          {
+            "id": "dump",
+            "label": "Dump",
+            "href": "Ad_enquiry/5/dump.html"
+          }
+        ]
+      },
+      {
+        "id": "global-reports",
+        "label": "Global Reports",
+        "children": [
+          {
+            "id": "various-channel",
+            "label": "Various Channel Enquiries",
+            "href": "Ad_enquiry/6/channel.html"
+          },
+          {
+            "id": "duplicate",
+            "label": "Duplicate Enquiries",
+            "href": "Ad_enquiry/6/duplicate.html"
+          },
+          {
+            "id": "global-source-wise",
+            "label": "Source Wise",
+            "children": [
+              {
+                "id": "month-wise",
+                "label": "Month Wise",
+                "href": "Ad_enquiry/6/month.html"
+              },
+              {
+                "id": "global-chart",
+                "label": "Chart",
+                "href": "Ad_enquiry/6/chart2.html"
+              },
+              {
+                "id": "date-wise",
+                "label": "Date Wise",
+                "href": "Ad_enquiry/6/date.html"
+              }
+            ]
+          },
+          {
+            "id": "sv-report",
+            "label": "Employee Wise SV/Meeting Report",
+            "href": "Ad_enquiry/6/sv_report.html"
+          },
+          {
+            "id": "party-history",
+            "label": "View Party Update History",
+            "href": "Ad_enquiry/6/history.html"
+          },
+          {
+            "id": "email-sms-history",
+            "label": "Email/Sms History",
+            "href": "Ad_enquiry/6/email_sms.html"
+          },
+          {
+            "id": "calls",
+            "label": "Inbound & Outbound Calls",
+            "children": [
+              {
+                "id": "obd",
+                "label": "OBD Summary By User",
+                "href": "Ad_enquiry/6/obd.html"
+              },
+              {
+                "id": "ivr",
+                "label": "IVR Call List",
+                "href": "Ad_enquiry/6/ivr.html"
+              }
+            ]
+          },
+          {
+            "id": "continuous-followup",
+            "label": "Continuous Followup",
+            "href": "Ad_enquiry/6/continuous.html"
+          },
+          {
+            "id": "connected",
+            "label": "Connected Not Connected Lead",
+            "href": "Ad_enquiry/6/connected.html"
+          }
+        ]
+      },
+      {
+        "id": "booking",
+        "label": "Booking",
+        "children": [
+          {
+            "id": "customer-booking",
+            "label": "Customer Booking",
+            "children": [
+              {
+                "id": "cancellation",
+                "label": "Cancellation",
+                "href": "Ad_enquiry/7/cancel.html"
+              }
+            ]
+          },
+          {
+            "id": "misc-booking",
+            "label": "Miscellaneous Combination Booking",
+            "href": "Ad_enquiry/7/misc.html"
+          },
+          {
+            "id": "success-site-visit",
+            "label": "Success/Site Visit",
+            "href": "Ad_enquiry/7/success.html"
+          }
+        ]
+      },
+      {
+        "id": "search",
+        "label": "Search",
+        "href": "/dashboard-cms/enquiry/search"
+      }
+    ]
+  },
+  {
+    "id": "email-sms",
+    "label": "Email/SMS",
+    "items": [
+      {
+        "id": "email",
+        "label": "Email",
+        "children": [
+          {
+            "id": "email-subject",
+            "label": "Subject Master",
+            "href": "Email_SMS/email_subject.html"
+          },
+          {
+            "id": "configure-email",
+            "label": "Configure Email",
+            "href": "Email_SMS/configure_email.html"
+          },
+          {
+            "id": "set-password",
+            "label": "Set Password",
+            "href": "Email_SMS/set_password.html"
+          },
+          {
+            "id": "signature",
+            "label": "Employee Signature Configuration",
+            "href": "Email_SMS/signature.html"
+          },
+          {
+            "id": "email-test",
+            "label": "Email Test",
+            "href": "Email_SMS/email_test.html"
+          },
+          {
+            "id": "email-template-manager",
+            "label": "Email Templates",
+            "href": "/dashboard-cms/email-templates"
+          },
+          {
+            "id": "email-communication",
+            "label": "Email Communication",
+            "href": "/dashboard-cms/email-communication"
+          }
+        ]
+      },
+      {
+        "id": "sms",
+        "label": "SMS",
+        "children": [
+          {
+            "id": "sms-subject",
+            "label": "SMS Subject Master",
+            "href": "Email_SMS/sms_subject.html"
+          }
+        ]
+      },
+      {
+        "id": "whatsapp",
+        "label": "Whatsapp",
+        "children": [
+          {
+            "id": "mobile-whatsapp-content",
+            "label": "Mobile WhatsApp Content",
+            "href": "/dashboard-cms/email-sms/mobile-whatsapp"
+          },
+          {
+            "id": "configure-whatsapp",
+            "label": "Configure Whatsapp",
+            "href": "Email_SMS/configure_whatsapp.html"
+          },
+          {
+            "id": "whatsapp-subject",
+            "label": "Whatsapp Subject Master",
+            "href": "Email_SMS/whatsapp_subject.html"
+          },
+          {
+            "id": "whatsapp-template",
+            "label": "Whatsapp Template Master",
+            "href": "Email_SMS/whatsapp_template.html"
+          }
+        ]
+      },
+      {
+        "id": "enquiry-sms",
+        "label": "Enquiry Email/SMS",
+        "href": "Email_SMS/enquiry_sms.html"
+      },
+      {
+        "id": "mass-sms",
+        "label": "Mass Email/SMS",
+        "href": "Email_SMS/mass_sms.html"
+      }
+    ]
+  },
+  {
+    "id": "automation",
+    "label": "Automation",
+    "items": [
+      {
+        "id": "automation-center",
+        "label": "Automation Center",
+        "href": "/dashboard-cms/automation/automation-center"
+      },
+      {
+        "id": "whatsapp-ai-analytics",
+        "label": "WhatsApp & AI Analytics",
+        "href": "/dashboard-cms/automation/whatsapp-ai-analytics"
+      }
+    ]
+  },
+  {
+    "id": "attendance",
+    "label": "Attendance",
+    "items": [
+      {
+        "id": "attendance",
+        "label": "Attendance",
+        "href": "/dashboard-cms/attendance"
+      },
+      {
+        "id": "attendance-report",
+        "label": "Attendance Report",
+        "href": "/dashboard-cms/attendance/report"
+      },
+      {
+        "id": "employee-attendance",
+        "label": "Employee Attendance",
+        "href": "/dashboard-cms/attendance/employees"
+      },
+      {
+        "id": "leave-requests",
+        "label": "Leave Requests",
+        "href": "/dashboard-cms/attendance/leave/requests"
+      },
+      {
+        "id": "apply-leave",
+        "label": "Apply Leave",
+        "href": "/dashboard-cms/attendance/leave/apply"
+      },
+      {
+        "id": "live-attendance",
+        "label": "Live Attendance",
+        "href": "/dashboard-cms/attendance/live"
+      },
+      {
+        "id": "calendar-view",
+        "label": "Calendar-View",
+        "href": "/dashboard-cms/attendance/calendar"
+      },
+      {
+        "id": "graph-dashboard",
+        "label": "Graph Dashboard",
+        "href": "/dashboard-cms/attendance/graph"
+      }
+    ]
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "items": [
+      {
+        "id": "customer-details",
+        "label": "Customer Details",
+        "href": "/dashboard-cms/account"
+      },
+      {
+        "id": "salary-calculation",
+        "label": "Salary Calculation",
+        "href": "/dashboard-cms/account/salary-calculation"
+      }
+    ]
+  }
+]

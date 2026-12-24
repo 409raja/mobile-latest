@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "TrackLead CRM",
+    "slug": "tracklead-crm",
+    "scheme": "leadflow",
+    "version": "1.0.9",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F5F4F0",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.magicghar.crm",
+      "versionCode": 10,
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "experiments": {
+      "baseUrl": "/mobile-new"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow TrackLead CRM to use your location for attendance punch in and punch out."
+        }
+      ],
+      "expo-sharing",
+      [
+        "react-native-share",
+        {
+          "android": [
+            "com.whatsapp",
+            "com.whatsapp.w4b"
+          ],
+          "ios": [
+            "whatsapp"
+          ],
+          "enableBase64ShareAndroid": false
+        }
+      ],
+      "expo-build-properties",
+      "./plugins/with-kyc-preview"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "0df7db95-1bcb-4a6a-9f49-ad1c84599ecc"
+      }
+    },
+    "owner": "tracklead-crm"
+  }
+}

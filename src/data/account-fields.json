@@ -1,0 +1,389 @@
+{
+  "KYC": [
+    [
+      "document_type",
+      "Document type"
+    ],
+    [
+      "document_number",
+      "Document number"
+    ],
+    [
+      "holder_name",
+      "Name as per document"
+    ],
+    [
+      "date_of_birth",
+      "Date of birth (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "issue_date",
+      "Issue date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "expiry_date",
+      "Expiry date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "issuing_authority",
+      "Issuing authority"
+    ],
+    [
+      "nationality",
+      "Nationality"
+    ],
+    [
+      "father_or_spouse_name",
+      "Father / spouse name"
+    ],
+    [
+      "occupation",
+      "Occupation"
+    ],
+    [
+      "employer_name",
+      "Employer / business name"
+    ],
+    [
+      "annual_income",
+      "Annual income"
+    ],
+    [
+      "pan_number",
+      "PAN number"
+    ],
+    [
+      "aadhaar_last_four",
+      "Aadhaar last 4 digits"
+    ],
+    [
+      "address",
+      "Address"
+    ],
+    [
+      "city_state_pin",
+      "City, state, PIN"
+    ],
+    [
+      "verification_status",
+      "Verification status"
+    ],
+    [
+      "verification_date",
+      "Verification date (YYYY-MM-DD)",
+      "date"
+    ]
+  ],
+  "AGREEMENT": [
+    [
+      "agreement_type",
+      "Agreement type"
+    ],
+    [
+      "agreement_number",
+      "Agreement number"
+    ],
+    [
+      "agreement_date",
+      "Agreement date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "party_names",
+      "Parties / applicants"
+    ],
+    [
+      "property_details",
+      "Property / unit details"
+    ],
+    [
+      "consideration_value",
+      "Consideration value"
+    ],
+    [
+      "stamp_duty_status",
+      "Stamp duty status"
+    ],
+    [
+      "registration_status",
+      "Registration status"
+    ],
+    [
+      "effective_date",
+      "Effective date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "remarks",
+      "Remarks"
+    ]
+  ],
+  "REGISTRATION": [
+    [
+      "registration_type",
+      "Registration type"
+    ],
+    [
+      "registration_number",
+      "Registration number"
+    ],
+    [
+      "registration_date",
+      "Registration date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "authority",
+      "Registering authority"
+    ],
+    [
+      "application_number",
+      "Application number"
+    ],
+    [
+      "applicant_name",
+      "Applicant name"
+    ],
+    [
+      "property_details",
+      "Property / unit details"
+    ],
+    [
+      "status",
+      "Registration status"
+    ],
+    [
+      "completion_date",
+      "Completion date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "remarks",
+      "Remarks"
+    ]
+  ],
+  "NOMINEE": [
+    [
+      "nominee_name",
+      "Nominee name"
+    ],
+    [
+      "relationship",
+      "Relationship"
+    ],
+    [
+      "date_of_birth",
+      "Date of birth (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "mobile",
+      "Mobile number"
+    ],
+    [
+      "email",
+      "Email"
+    ],
+    [
+      "address",
+      "Address"
+    ],
+    [
+      "city_state_pin",
+      "City, state, PIN"
+    ],
+    [
+      "identity_document",
+      "Identity document"
+    ],
+    [
+      "share_percentage",
+      "Share percentage"
+    ],
+    [
+      "remarks",
+      "Remarks"
+    ]
+  ],
+  "POSSESSION": [
+    [
+      "possession_status",
+      "Possession status"
+    ],
+    [
+      "possession_date",
+      "Possession date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "handover_date",
+      "Handover date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "unit_condition",
+      "Unit condition"
+    ],
+    [
+      "key_handover_status",
+      "Key handover status"
+    ],
+    [
+      "utility_status",
+      "Utility status"
+    ],
+    [
+      "snagging_status",
+      "Snagging status"
+    ],
+    [
+      "maintenance_start_date",
+      "Maintenance start date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "handover_by",
+      "Handover by"
+    ],
+    [
+      "remarks",
+      "Remarks"
+    ]
+  ],
+  "CANCELLATION": [
+    [
+      "cancellation_reason",
+      "Cancellation reason"
+    ],
+    [
+      "requested_date",
+      "Requested date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "requested_by",
+      "Requested by"
+    ],
+    [
+      "approval_status",
+      "Approval status"
+    ],
+    [
+      "approval_date",
+      "Approval date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "refund_eligible",
+      "Refund eligible"
+    ],
+    [
+      "deduction_amount",
+      "Deduction amount"
+    ],
+    [
+      "effective_date",
+      "Effective date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "processed_by",
+      "Processed by"
+    ],
+    [
+      "remarks",
+      "Remarks"
+    ]
+  ],
+  "REFUND": [
+    [
+      "refund_reference",
+      "Refund reference"
+    ],
+    [
+      "refund_reason",
+      "Refund reason"
+    ],
+    [
+      "refund_amount",
+      "Refund amount"
+    ],
+    [
+      "refund_method",
+      "Refund method"
+    ],
+    [
+      "request_date",
+      "Request date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "approval_status",
+      "Approval status"
+    ],
+    [
+      "approved_date",
+      "Approved date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "processed_date",
+      "Processed date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "processed_by",
+      "Processed by"
+    ],
+    [
+      "remarks",
+      "Remarks"
+    ]
+  ],
+  "INTERNAL_NOTE": [
+    [
+      "note_type",
+      "Note type"
+    ],
+    [
+      "note_subject",
+      "Note subject"
+    ],
+    [
+      "note_text",
+      "Note details"
+    ],
+    [
+      "priority",
+      "Priority"
+    ],
+    [
+      "visibility",
+      "Visibility"
+    ],
+    [
+      "follow_up_required",
+      "Follow-up required"
+    ],
+    [
+      "follow_up_date",
+      "Follow-up date (YYYY-MM-DD)",
+      "date"
+    ],
+    [
+      "assigned_to",
+      "Assigned to"
+    ],
+    [
+      "created_by",
+      "Created by"
+    ],
+    [
+      "remarks",
+      "Remarks"
+    ]
+  ]
+}

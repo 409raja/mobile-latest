@@ -1,0 +1,34 @@
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('node:assert/strict');
+const ts = require('typescript');
+const source = fs.readFileSync(require('path').join(__dirname, '../src/services/booking-kyc.ts'), 'utf8');
+const context = { exports: {} };
+vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, context);
+const clean = context.exports.cleanApplicantInput;
+assert.equal(clean('name', 'Ram123 @ Kumar'), 'Ram  Kumar');
+assert.equal(clean('name', 'नारायण शर्मा'), 'नारायण शर्मा');
+assert.equal(clean('aadhaar', '1234 5678 9012 34abc'), '123456789012');
+assert.equal(clean('mobile', '+91 98765 43210'), '9876543210');
+assert.equal(clean('alternate_mobile', '+91 98765 43210'), '9876543210');
+assert.equal(clean('alternate_mobile', '987654321099abc'), '9876543210');
+assert.equal(clean('mobile', '919876543210'), '9876543210');
+assert.equal(clean('mobile', '987654321099'), '9876543210');
+assert.equal(clean('pan', 'abcde1234f'), 'ABCDE1234F');
+console.log('Booking KYC input checks passed.');
+
+const price = context.exports.withKycPricing({ project: { bsp_amount: '2500000', discount_type: 'amount', discount_amount: '10000', deal_source: 'calculated' }, charges: [{ id: 'c1', name: 'Electricity', amount: '40000' }] });
+assert.equal(price.project.total_price, '2540000.00');
+assert.equal(price.project.final_deal_amount, '2530000.00');
+price.project.discount_type = 'percent'; price.project.discount_percent = '10';
+assert.equal(context.exports.kycFinal(price.project), '2286000.00');
+price.project.deal_source = 'booking'; price.project.booking_value = '2500000';
+assert.equal(context.exports.withKycPricing(price).project.final_deal_amount, '2500000');
+console.log('Booking KYC pricing checks passed.');
+
+assert.equal(context.exports.kycPaymentTypes.length, 6);
+assert.equal(context.exports.paymentReferenceFields('Cheque')[0].label, 'Cheque Number *');
+assert.equal(context.exports.paymentReferenceFields('Cash').length, 1);
+assert.ok(context.exports.paymentReferenceFields('Cash')[0].label.includes('optional'));
+assert.ok(context.exports.paymentReferenceFields('UPI')[0].label.includes('UTR'));
+console.log('Booking KYC payment-field checks passed.');
